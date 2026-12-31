@@ -1,0 +1,16 @@
+Product photos: Amazon Berkeley Objects (ABO) dataset, (c) Amazon.com
+https://amazon-berkeley-objects.s3.amazonaws.com/index.html
+Licence: Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Dataset by Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng, Himanshu Arora
+(Amazon.com), Jasmine Collins and Jitendra Malik (UC Berkeley).
+Changes made: cropped, resized and centred on a white square.
+Amazon does not endorse this shop.
+
+mug.jpg: image 41meWxdioVL, item B08B4CYZ1W, UMI. Essentials 480ml Mug Cup Ceramic 3D Elephant Shape Coffee Tea Mugs with Handle Gift
+kettle.jpg: image 718mO8Lt9GL, item B07PDYW9D7, AmazonBasics Stainless Steel Portable Electric Hot Water Kettle - 1.7 Liter, Silver
+lamp.jpg: image 71NfLhJU56L, item B07NRMY8F2, Rivet Caden Adjustable Task Table Lamp with Bulb, 28.5"H, Blue and Brass
+planter.jpg: image 71--rzQ9S1L, item B07JM6HFW3, Amazon Brand – Rivet Surrey Modern Ceramic Planter Pot with Wood Plant Stand, 13.6"H, White
+clock.jpg: image 71UqjTe+hTL, item B07QYMTF1G, Amazon Brand - Solimo 12-inch Wall Clock - Roman Wheel (Silent Movement)
+tote.jpg: image 91Uz-dLoNYL, item B07D7XH2Q9, Eono Canvas Large Shopping Bag Reusable Shopping Bag Environmentally Friendly Grocery Shoulder Jute Tote Bags for Women, Men, Girls Handbags - Plain Off White | 0504
+notebook.jpg: image 81JOJN5PDkL, item B01DN8TCEU, AmazonBasics Classic Lined Notebook, 240 Pages, Hardcover - Ruled
+cushion.jpg: image 91bB1TzCY2L, item B07JXDPKGC, Amazon Brand – Rivet Modern Velvet Lines Throw Pillow - 18 x 18 Inch, Botanical Green

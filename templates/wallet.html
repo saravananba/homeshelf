@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Wallet{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Homeshelf wallet</h1>
+  <p class="balance"><span>Balance</span> <strong>{{ balance | paise }}</strong></p>
+  {% if balance <= 0 %}<p class="empty-wallet">Your wallet is empty. Add money to keep shopping.</p>{% endif %}
+  <h2>Add money</h2>
+  <p class="test-mode"><strong>Test mode.</strong> No real money is taken from you.</p>
+  {% if error %}<p class="error banner" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="transaction_id" value="{{ transaction_id }}">
+    {% if paying %}<input type="hidden" name="next" value="checkout">{% endif %}
+    <div class="field">
+      <label for="amount">Amount (₹)</label>
+      <input id="amount" name="amount" inputmode="decimal" autocomplete="off" required value="{{ amount }}">
+    </div>
+    <fieldset>
+      <legend>Pay with</legend>
+      {% for method in methods %}
+      <label><input type="radio" name="method" value="{{ method }}"{% if loop.first %} checked{% endif %}> {{ method }}</label>
+      {% endfor %}
+    </fieldset>
+    <button class="primary" name="result" value="success">Add money</button>
+    <button class="text-button" name="result" value="failure">Test a failed payment</button>
+  </form>
+  <h2>History</h2>
+  <ul class="items history">
+    {% for t in history %}
+    <li><span>{{ t["Details"] }}<br><small>{{ t["Date"] }}</small></span>
+      <span{% if t["Amount"] > 0 %} class="credit"{% endif %}>{{ "+" if t["Amount"] > 0 else "−" }}{{ t["Amount"] | abs | paise }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

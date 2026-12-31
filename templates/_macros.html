@@ -1,0 +1,32 @@
+{% macro field(name, label, form, errors, type="text", autocomplete="off", inputmode=None, hint=None) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" autocomplete="{{ autocomplete }}" required
+    {%- if inputmode %} inputmode="{{ inputmode }}"{% endif %}
+    {%- if type != "password" %} value="{{ form.get(name, '') }}"{% endif %}
+    {%- if errors.get(name) %} aria-invalid="true"{% endif %}
+    {%- if errors.get(name) or hint %} aria-describedby="{{ name }}-note"{% endif %}>
+  {% if errors.get(name) %}<p class="error" id="{{ name }}-note">{{ errors[name] }}</p>
+  {% elif hint %}<p class="hint" id="{{ name }}-note">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro photo(product, alt="") %}<img src="{{ url_for('static', filename='products/' ~ product.id ~ '.jpg') }}" alt="{{ alt }}" width="800" height="800">{% endmacro %}
+
+{% macro totals(bill) %}
+<dl class="totals">
+  <div><dt>Subtotal</dt><dd>{{ bill.subtotal | paise }}</dd></div>
+  {% if bill.percent %}<div class="saving"><dt>Discount ({{ bill.percent }}%)</dt><dd>−{{ bill.discount | paise }}</dd></div>{% endif %}
+  <div class="grand"><dt>Total</dt><dd>{{ bill.total | paise }}</dd></div>
+</dl>
+{% endmacro %}
+
+{% macro stepper(product, quantity, back, query="") %}
+<form method="post" class="stepper">
+  <input type="hidden" name="back" value="{{ back }}">
+  {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+  <button formaction="{{ url_for('change_cart', product_id=product.id, action='decrease') }}" aria-label="Remove one {{ product.name }}">−</button>
+  <span aria-label="Quantity">{{ quantity }}</span>
+  <button formaction="{{ url_for('change_cart', product_id=product.id, action='add') }}" aria-label="Add one {{ product.name }}">+</button>
+</form>
+{% endmacro %}

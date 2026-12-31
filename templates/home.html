@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% from "_macros.html" import stepper, photo %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user["Name"] }}</h1>
+<p class="lede">Everyday things for your home and desk.</p>
+{% if balance <= 0 %}
+<p class="empty-wallet">Your wallet is empty. <a href="{{ url_for('wallet') }}">Add money to your wallet</a></p>
+{% endif %}
+<form class="search" role="search" action="{{ url_for('home') }}">
+  <input type="search" name="q" value="{{ query }}" maxlength="100" placeholder="Search for a lamp, mug, cushion…" aria-label="Search items">
+  <button class="primary">Search</button>
+</form>
+{% if query %}
+<p class="results" role="status">{% if products %}{{ products | length }} item{{ "" if products | length == 1 else "s" }} for “{{ query }}”.{% else %}No items match “{{ query }}”. Try a shorter or different word.{% endif %} <a href="{{ url_for('home') }}">Show all items</a></p>
+{% endif %}
+<ul class="grid">
+  {% for p in products %}
+  <li class="card" id="product-{{ p.id }}">
+    <div class="tile">{{ photo(p, p.name) }}</div>
+    <h2>{{ p.name }}</h2>
+    <p class="detail">{{ p.detail }}</p>
+    <div class="buy">
+      <strong>{{ p.price | money }}</strong>
+      {% if cart.get(p.id) %}{{ stepper(p, cart[p.id], "home", query) }}
+      {% else %}
+      <form method="post" action="{{ url_for('change_cart', product_id=p.id, action='add') }}">
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        <button class="primary" aria-label="Add {{ p.name }} to cart">Add to cart</button>
+      </form>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

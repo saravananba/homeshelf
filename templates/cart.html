@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% from "_macros.html" import stepper, totals, photo %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if bill.lines %}
+<ul class="lines">
+  {% for line in bill.lines %}
+  <li class="line">
+    <div class="tile">{{ photo(line.product) }}</div>
+    <div class="what">
+      <h2>{{ line.product.name }}</h2>
+      <p class="detail">{{ line.product.price | money }} each</p>
+      <form method="post" action="{{ url_for('change_cart', product_id=line.product.id, action='remove') }}">
+        <input type="hidden" name="back" value="cart">
+        <button class="text-button" aria-label="Remove {{ line.product.name }} from cart">Remove</button>
+      </form>
+    </div>
+    {{ stepper(line.product, line.quantity, "cart") }}
+    <strong class="line-total">{{ line.total | paise }}</strong>
+  </li>
+  {% endfor %}
+</ul>
+<div class="summary">
+  <ul class="offers" aria-label="Discounts">
+    {% for over, percent in offers %}
+    <li{% if percent == bill.percent %} class="applied"{% endif %}><strong>{{ percent }}% off</strong> orders above {{ over | money }}{% if percent == bill.percent %} <span>Applied</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <div>
+    {{ totals(bill) }}
+    <a class="primary" href="{{ url_for('checkout') }}">Proceed to payment</a>
+    <p><a href="{{ url_for('home') }}">Continue shopping</a></p>
+  </div>
+</div>
+{% else %}
+<p class="lede">Nothing here yet. <a href="{{ url_for('home') }}">Browse the shop</a> and add something.</p>
+{% endif %}
+{% endblock %}

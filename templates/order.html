@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order["Order ID"] }}{% endblock %}
+{% macro status(kind, value, target) %}
+<li>{% if value == "sent" %}{{ kind }} sent to {{ target }}.
+{% elif value == "not set up" %}{{ kind }} not sent: it isn't set up yet.
+{% elif value == "failed" %}{{ kind }} to {{ target }} couldn't be sent. Your order is not affected.
+{% else %}{{ kind }} to {{ target }} is being sent.{% endif %}</li>
+{% endmacro %}
+{% block content %}
+<section class="panel">
+  <h1>Payment successful</h1>
+  <p>You paid <strong>{{ order["Amount Paid"] | money }}</strong> by {{ order["Payment Method"] }}.<br>Order {{ order["Order ID"] }}, {{ order["Date"] }}</p>
+  <ul class="items">
+    {% for item in order["Items"].splitlines() %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+  {% if order["Discount %"] %}<p>You saved {{ order["Discount"] | money }} ({{ order["Discount %"] }}% off).</p>{% endif %}
+  <p>Wallet balance: <strong>{{ balance | paise }}</strong>{% if balance <= 0 %}. <a href="{{ url_for('wallet') }}">Add money</a>{% endif %}</p>
+  <ul class="hint messages">
+    {{ status("Email", order["Email Status"], user["Email"]) }}
+    {{ status("Text message", order["SMS Status"], user["Phone Number"]) }}
+  </ul>
+  <a class="primary" href="{{ url_for('home') }}">Continue shopping</a>
+</section>
+{% endblock %}

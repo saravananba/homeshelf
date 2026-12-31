@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% from "_macros.html" import field, totals %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Payment</h1>
+  {% if error %}<p class="error banner" role="alert">{{ error }}</p>{% endif %}
+  <ul class="items">
+    {% for line in bill.lines %}<li><span>{{ line.quantity }} × {{ line.product.name }}</span> <span>{{ line.total | paise }}</span></li>{% endfor %}
+  </ul>
+  {{ totals(bill) }}
+  <dl class="totals wallet-lines">
+    <div><dt>Wallet balance</dt><dd>{{ balance | paise }}</dd></div>
+    {% if balance >= bill.total %}<div><dt>Balance after payment</dt><dd>{{ (balance - bill.total) | paise }}</dd></div>{% endif %}
+  </dl>
+  {% if balance < bill.total %}
+  <p class="error banner" role="alert">Your wallet is {{ (bill.total - balance) | paise }} short for this order.</p>
+  <a class="primary" href="{{ url_for('wallet', next='checkout') }}">Add money to wallet</a>
+  {% else %}
+  <form method="post">
+    <input type="hidden" name="order_id" value="{{ order_id }}">
+    <input type="hidden" name="amount" value="{{ bill.total }}">
+    {% if user["Email"] %}
+    <p class="hint">Confirmation goes to {{ user["Email"] }} and {{ user["Phone Number"] }}.</p>
+    {% else %}
+    {{ field("email", "Email", {}, {}, type="email", autocomplete="email", hint="Your account has no email yet. We send the confirmation here.") }}
+    {% endif %}
+    <button class="primary">Pay {{ bill.total | paise }} from wallet</button>
+  </form>
+  {% endif %}
+  <p><a href="{{ url_for('cart') }}">Back to cart</a></p>
+</section>
+{% endblock %}

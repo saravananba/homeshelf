@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Homeshelf</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="{{ url_for('home') }}">Homeshelf</a>
+    <nav>
+      {% if user %}
+      <a href="{{ url_for('wallet') }}">Wallet <span class="count">{{ balance | paise }}</span></a>
+      <a class="cart-link" href="{{ url_for('cart') }}">Cart <span class="count">{{ cart_count }}</span></a>
+      <form method="post" action="{{ url_for('logout') }}"><button class="text-button">Log out</button></form>
+      {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('signup') }}">Sign up</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Product photos: <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a>, © Amazon.com, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped and resized.</footer>
+</body>
+</html>
